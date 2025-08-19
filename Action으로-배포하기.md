@@ -1,0 +1,1 @@
+[D2R-Traderie-Tracker-Frontend와 동일한 설정](https://github.com/sun2002lsw/D2R-Traderie-Tracker-Frontend/wiki/Action%EC%9C%BC%EB%A1%9C-%EB%B0%B0%ED%8F%AC%ED%95%98%EA%B8%B0)
