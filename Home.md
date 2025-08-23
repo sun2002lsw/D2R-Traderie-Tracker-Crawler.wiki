@@ -3,3 +3,4 @@
 2. **Lambda**: `D2R-Traderie-Tracker-Crawler`  
    - Python 3.13
    - chrome driver 사용을 위해 도커 컨테이너로 구성
+   - 환경 변수로 TRADERIE_ID, TRADERIE_PWD 값이 주입되어 있음
