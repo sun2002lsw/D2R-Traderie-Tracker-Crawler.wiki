@@ -1,6 +1,18 @@
-1. **ECR**: `d2r-traderie-tracker-crawler`  
-   - 태그를 붙이지 않고 항상 `latest`로 업로드
-2. **Lambda**: `D2R-Traderie-Tracker-Crawler`  
-   - Python 3.13
-   - chrome driver 사용을 위해 도커 컨테이너로 구성
-   - 환경 변수로 TRADERIE_ID, TRADERIE_PWD 값이 주입되어 있음
+1. **undetected_chromedriver**
+   - 일반 크롬 드라이버는 아무래도 봇 감지기에 걸려서 안 되는 듯 하다
+   - 위의 크롬 드라이버도 몇번의 요청이면 바로 멈춰버린다. 짧게 돌리자.  
+   (아이템 하나만 크롤링하고 종료되도록 설정)
+   - vscode에 `devcontainer.json`이 설정되어 있음. 도커로 디버깅 하자
+
+2. **Google Cloud Build**
+   - Integrations - Applications에 `Google Cloud Build`를 설치함
+   - master에 push될 때마다 자동적으로 `cloudbuild.yaml`에 따라 작동함
+      1. `Dockerfile` 찾아서 이미지 빌드하여 `Google Artifact Registry`에 업로드
+      2. `Google Cloud Run Job`에 업로드된 최신 도커 이미지 적용
+
+3. **Google Cloud Run Job**
+   - 본래는 런타임에 환경변수로 `GOOGLE_CLOUD_PROJECT` 값이 들어와야 하는데,
+   왜인지 값이 없다. `Google Secret Manager`에 API로 값을 가져오는 것은 포기
+   - 그냥 Job 내부 설정으로 `Google Secret Manager`의 값을 환경 변수로 주입하게 구성함
+   - `GOOGLE_APPLICATION_CREDENTIALS` 값은 잘 주입 된건지, `Google Firestore` 접근은 잘 됨
+
