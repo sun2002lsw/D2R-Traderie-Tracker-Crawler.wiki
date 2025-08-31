@@ -11,8 +11,9 @@
       2. `Google Cloud Run Job`에 업로드된 최신 도커 이미지 적용
 
 3. **Google Cloud Run Job**
-   - 본래는 런타임에 환경변수로 `GOOGLE_CLOUD_PROJECT` 값이 들어와야 하는데,
-   왜인지 값이 없다. `Google Secret Manager`에 API로 값을 가져오는 것은 포기
+   - 본래는 런타임에 환경변수로 `GOOGLE_CLOUD_PROJECT` 값이 들어와야 하는데, 왜인지 값이 없다.  
+   `Google Secret Manager`에 API로 값을 가져오는 것은 포기
    - 그냥 Job 내부 설정으로 `Google Secret Manager`의 값을 환경 변수로 주입하게 구성함
    - `GOOGLE_APPLICATION_CREDENTIALS` 값은 잘 주입 된건지, `Google Firestore` 접근은 잘 됨
+   - cron `*/10 * * * *` 설정으로 매 10분마다 실행
 
