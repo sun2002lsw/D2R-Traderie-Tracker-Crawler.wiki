@@ -1,7 +1,7 @@
 1. **undetected_chromedriver**
    - 일반 크롬 드라이버는 아무래도 봇 감지기에 걸려서 안 되는 듯 하다
-   - 위의 크롬 드라이버도 몇번의 요청이면 바로 멈춰버린다. 짧게 돌리자.  
-   (아이템 하나만 크롤링하고 종료되도록 설정)
+   - 트래더리 서버가 불안정해서 그런지, 잘 크롤링하다가도 종종 timeout 발생한다
+   좀 기다리다 로딩안 되면 raise exception 해버리고, 프로세스 다시 돌리자
    - vscode에 `devcontainer.json`이 설정되어 있음. 도커로 디버깅 하자
 
 2. **Google Cloud Build**
