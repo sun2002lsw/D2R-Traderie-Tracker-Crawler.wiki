@@ -8,7 +8,7 @@
    - Integrations - Applications에 `Google Cloud Build`를 설치함
    - master에 push될 때마다 자동적으로 `cloudbuild.yaml`에 따라 작동함
       1. `Dockerfile` 찾아서 이미지 빌드하여 `Google Artifact Registry`에 업로드
-      2. 방금 `Google Cloud Run Job`에 업로드된 해당 도커 이미지 적용
+      2. 방금 업로드된 해당 도커 이미지를 `Google Cloud Run Job`에 적용
 
 3. **Google Cloud Run Job**
    - 본래는 런타임에 환경변수로 `GOOGLE_CLOUD_PROJECT` 값이 들어와야 하는데, 왜인지 값이 없다.  
