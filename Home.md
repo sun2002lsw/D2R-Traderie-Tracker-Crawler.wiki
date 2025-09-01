@@ -16,6 +16,6 @@
    - 그냥 Job 내부 설정으로 `Google Secret Manager`의 값을 환경 변수로 주입하게 구성함
    - `GOOGLE_APPLICATION_CREDENTIALS` 값은 잘 주입 된건지, `Google Firestore` 접근은 잘 됨
    - 실패시 2번 재시도하여 한번 호출에 3번까지 실행
-   - 트리거로 `Google Cloud Scheduler` 등록
-   cron `0,20,40 5,11,17,23 * * *` 00시, 06시, 12시, 18시 정산 시간까지 크롤링을 마치도록 함
+   - 트리거로 `Google Cloud Scheduler` 등록. cron `0,20,40 5,11,17,23 * * *` 설정하여,  
+   00시, 06시, 12시, 18시 정산 시간까지 크롤링을 마치도록 함
 
